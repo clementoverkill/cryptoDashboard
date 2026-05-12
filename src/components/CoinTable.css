@@ -1,0 +1,82 @@
+.coin-table-wrap {
+  overflow-x: auto;
+}
+
+.coin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.coin-table th {
+  text-align: left;
+  padding: 0 12px 10px;
+  font-size: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #4a5a73;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 400;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  white-space: nowrap;
+}
+
+.coin-table th:not(:nth-child(2)) { text-align: right; }
+.coin-table th:nth-child(1) { text-align: center; }
+
+.coin-row {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.coin-row:hover { background: rgba(255,255,255,0.02); }
+.coin-row.selected { background: rgba(59,130,246,0.05); }
+.coin-row.selected td:nth-child(2) .coin-sym { color: #60a5fa; }
+
+.coin-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  text-align: right;
+  color: #e2e8f4;
+}
+.coin-table td:nth-child(2) { text-align: left; }
+.coin-table td:nth-child(1) { text-align: center; }
+.coin-table tr:last-child td { border-bottom: none; }
+
+.rank {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #4a5a73;
+}
+
+.coin-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.coin-name img { border-radius: 50%; flex-shrink: 0; }
+.coin-sym {
+  font-weight: 500;
+  font-size: 13px;
+  color: #e2e8f4;
+}
+.coin-full {
+  font-size: 11px;
+  color: #4a5a73;
+  margin-top: 1px;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+.muted { color: #7a8fa8 !important; }
+
+.change-badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.change-badge.up { background: rgba(0,214,143,0.1); color: #00d68f; }
+.change-badge.down { background: rgba(255,77,106,0.1); color: #ff4d6a; }

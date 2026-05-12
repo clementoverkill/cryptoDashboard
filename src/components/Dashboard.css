@@ -1,0 +1,200 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+
+.dashboard {
+  min-height: 100vh;
+  background: #07090f;
+  color: #e2e8f4;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.dashboard-body {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 3rem;
+}
+
+/* LOADING */
+.loading-screen {
+  min-height: 100vh;
+  background: #07090f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.loading-spinner {
+  width: 36px; height: 36px;
+  border: 2px solid rgba(59,130,246,0.2);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: #4a5a73;
+  letter-spacing: 0.05em;
+}
+.dots { animation: blink 1.2s steps(3) infinite; }
+@keyframes blink {
+  0% { content: ''; }
+  33% { content: '.'; }
+  66% { content: '..'; }
+  100% { content: '...'; }
+}
+
+/* ERROR BANNER */
+.error-banner {
+  max-width: 1280px;
+  margin: 0 auto 0;
+  padding: 0.6rem 1.5rem;
+  background: rgba(245,158,11,0.08);
+  border-bottom: 1px solid rgba(245,158,11,0.2);
+  font-size: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #f59e0b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* KPI */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+/* CHARTS */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.chart-card {
+  background: #0e1219;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 1.25rem;
+}
+
+.chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chart-label {
+  font-size: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #4a5a73;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.coin-selector {
+  display: flex;
+  gap: 4px;
+}
+
+.coin-tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  color: #4a5a73;
+  font-size: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.coin-tab:hover { border-color: rgba(255,255,255,0.15); color: #e2e8f4; }
+.coin-tab.active {
+  background: rgba(59,130,246,0.12);
+  border-color: rgba(59,130,246,0.3);
+  color: #60a5fa;
+}
+.coin-tab img { border-radius: 50%; }
+
+.range-selector { display: flex; gap: 4px; }
+.range-btn {
+  padding: 5px 10px;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  color: #4a5a73;
+  font-size: 12px;
+  font-family: 'IBM Plex Mono', monospace;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.range-btn:hover { color: #e2e8f4; border-color: rgba(255,255,255,0.15); }
+.range-btn.active {
+  background: rgba(59,130,246,0.12);
+  border-color: rgba(59,130,246,0.3);
+  color: #60a5fa;
+}
+
+.chart-price-header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 0.75rem;
+}
+.chart-price {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 26px;
+  font-weight: 500;
+  color: #e2e8f4;
+}
+.chart-change {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+}
+.chart-change.up { color: #00d68f; }
+.chart-change.down { color: #ff4d6a; }
+
+/* TABLE */
+.table-card {
+  background: #0e1219;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 12px;
+  padding: 1.25rem;
+  overflow: hidden;
+}
+
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.table-hint {
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #4a5a73;
+}
+
+.alloc-card { display: flex; flex-direction: column; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .charts-row { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .dashboard-body { padding: 1rem; }
+  .coin-tab span { display: none; }
+}

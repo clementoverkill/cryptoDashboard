@@ -1,0 +1,48 @@
+.kpi-card {
+  background: #0e1219;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.2s;
+}
+.kpi-card:hover { border-color: rgba(255,255,255,0.12); }
+
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kpi-label {
+  font-size: 11px;
+  font-family: 'IBM Plex Mono', monospace;
+  color: #4a5a73;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.kpi-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 22px;
+  font-weight: 500;
+  color: #e2e8f4;
+  letter-spacing: -0.02em;
+}
+.kpi-bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kpi-change {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+}
+.kpi-change.up { color: #00d68f; }
+.kpi-change.down { color: #ff4d6a; }
+.kpi-sub {
+  font-size: 11px;
+  color: #4a5a73;
+  font-family: 'IBM Plex Mono', monospace;
+}
